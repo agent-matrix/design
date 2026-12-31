@@ -26,6 +26,14 @@ for (const key of ['checked_at', 'expires_at', 'runtime', 'proof_ref', 'release'
 for (const status of ['failed', 'stale', 'uncertain', 'untested', 'unavailable', 'unknown']) {
   check(!label({ ...current, status }, release, now).startsWith('Verified'))
 }
+for (const [status, message] of [['untested', 'Not tested'], ['unavailable', 'Check unavailable']]) {
+  check(label({ status, release }, release, now) === message)
+  check(label({ status }, release, now) === 'No current proof')
+  for (const key of Object.keys(release)) {
+    const other = { ...release, [key]: key === 'version' ? '2.0.0' : 'different' }
+    check(label({ status, release: other }, release, now) === 'No current proof')
+  }
+}
 check(label(undefined, release, now) === 'No current proof')
 for (const [width, height, keyboard, top] of [
   [320, 568, false, 0], [390, 844, false, 0], [720, 340, false, 0],

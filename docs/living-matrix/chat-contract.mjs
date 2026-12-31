@@ -50,10 +50,10 @@ const instant = s => nonempty(s) && /T.*(Z|[+-]\d\d:\d\d)$/.test(s) ? Date.parse
 // Feed only the latest public Hub read and the separately selected release.
 export function label(proof, selected, now) {
   const unknown = 'No current proof'
-  if (proof?.status === 'unavailable') return 'Check unavailable'
-  if (proof?.status === 'untested') return 'Not tested'
   if (!fields.every(k => nonempty(selected?.[k]) && proof?.release?.[k] === selected[k])
       || !/^sha256:[a-f0-9]{64}$/.test(selected.artifact_digest)) return unknown
+  if (proof.status === 'unavailable') return 'Check unavailable'
+  if (proof.status === 'untested') return 'Not tested'
   if (proof.status === 'stale') return 'Check expired'
   const start = instant(proof.checked_at)
   const end = instant(proof.expires_at)
